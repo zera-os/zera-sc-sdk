@@ -28,14 +28,14 @@ pub enum Sender {
 
 fn result_bool(f: impl FnOnce(*const u8) -> i32) -> bool {
     let mut buf = Vec::with_capacity(0);
-    let len = unsafe { f(buf.as_mut_ptr()) } as usize;
+    let len = f(buf.as_mut_ptr()) as usize;
     unsafe { buf.set_len(len) };
     matches!(String::from_utf8(buf).as_deref(), Ok("OK"))
 }
 
 fn result_string(f: impl FnOnce(*const u8) -> i32) -> String {
     let mut buf = Vec::with_capacity(0);
-    let len = unsafe { f(buf.as_mut_ptr()) } as usize;
+    let len = f(buf.as_mut_ptr()) as usize;
     unsafe { buf.set_len(len) };
     String::from_utf8(buf).unwrap()
 }
